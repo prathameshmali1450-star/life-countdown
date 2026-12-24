@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>LIFE COUNTDOWN</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            LIFE<span>70</span>
+        </div>
+
+        <div class="status">
+            <span class="live-dot"></span>
+            LIVE COUNTDOWN
+        </div>
+
+        <button id="settingsBtn" class="settings-btn">
+            ⚙
+        </button>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- COUNTDOWN SECTION -->
+
+        <section class="hero">
+
+            <p class="eyebrow">
+                YOUR ESTIMATED TIME REMAINING
+            </p>
+
+            <div id="mainYears" class="main-years">
+                --
+            </div>
+
+            <div class="main-label">
+                YEARS REMAINING
+            </div>
+
+
+            <!-- TIME BOXES -->
+
+            <div class="countdown-grid">
+
+                <div class="time-card">
+                    <strong id="months">--</strong>
+                    <span>MONTHS</span>
+                </div>
+
+                <div class="time-card">
+                    <strong id="days">--</strong>
+                    <span>DAYS</span>
+                </div>
+
+                <div class="time-card">
+                    <strong id="hours">--</strong>
+                    <span>HOURS</span>
+                </div>
+
+                <div class="time-card">
+                    <strong id="minutes">--</strong>
+                    <span>MINUTES</span>
+                </div>
+
+                <div class="time-card">
+                    <strong id="seconds">--</strong>
+                    <span>SECONDS</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIFE PROGRESS -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <h2>Your life progress</h2>
+
+                <strong id="percentage">--%</strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div
+                    id="progressBar"
+                    class="progress-bar">
+                </div>
+
+            </div>
+
+            <div class="progress-info">
+
+                <span>TIME ELAPSED</span>
+
+                <span id="remainingPercent">
+                    --% REMAINING
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="stats-grid">
+
+            <div class="panel stat">
+
+                <span>DATE OF BIRTH</span>
+
+                <strong id="birthDisplay">
+                    Not set
+                </strong>
+
+            </div>
+
+
+            <div class="panel stat">
+
+                <span>ESTIMATED END DATE</span>
+
+                <strong id="endDisplay">
+                    Not set
+                </strong>
+
+            </div>
+
+
+            <div class="panel stat">
+
+                <span>TOTAL LIFE EXPECTANCY</span>
+
+                <strong id="lifespanDisplay">
+                    70 YEARS
+                </strong>
+
+            </div>
+
+
+            <div class="panel stat">
+
+                <span>WEEKS REMAINING</span>
+
+                <strong id="weeksDisplay">
+                    --
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIFE CALENDAR -->
+
+        <section class="panel calendar-panel">
+
+            <div class="section-heading">
+
+                <h2>Your life in weeks</h2>
+
+                <span class="muted">
+                    Each box = 1 week
+                </span>
+
+            </div>
+
+
+            <div class="legend">
+
+                <span>
+                    <i class="passed"></i>
+                    Passed
+                </span>
+
+                <span>
+                    <i class="future"></i>
+                    Remaining
+                </span>
+
+            </div>
+
+
+            <div
+                id="lifeCalendar"
+                class="life-calendar">
+            </div>
+
+        </section>
+
+
+        <!-- MOTIVATIONAL QUOTE -->
+
+        <section class="quote">
+
+            <p>
+                "Time is the most valuable thing a person can spend."
+            </p>
+
+            <span>
+                MAKE EVERY DAY COUNT.
+            </span>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            LIFE COUNTDOWN · PERSONAL TIME TRACKER
+
+            <p>
+                This is an estimated lifespan, not a prediction.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- SETTINGS WINDOW -->
+
+    <div id="settingsModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button
+                id="closeSettings"
+                class="close-btn">
+                ×
+            </button>
+
+
+            <h2>Personal Settings</h2>
+
+            <p class="muted">
+                Customize your lifetime countdown.
+            </p>
+
+
+            <label for="dob">
+                Your date of birth
+            </label>
+
+            <input
+                type="date"
+                id="dob">
+
+
+            <label for="lifespan">
+                Expected lifespan (years)
+            </label>
+
+            <input
+                type="number"
+                id="lifespan"
+                min="1"
+                max="150"
+                value="70">
+
+
+            <button
+                id="saveSettings"
+                class="save-btn">
+                SAVE SETTINGS
+            </button>
+
+
+            <p
+                id="errorMessage"
+                class="error">
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILE -->
+
+    <script src="app.js"></script>
+    <script>
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./sw.js")
+            .then(() => {
+                console.log("LIFE COUNTDOWN offline mode enabled");
+            })
+            .catch(error => {
+                console.error("Service worker error:", error);
+            });
+
+    });
+
+}
+</script>
+
+</body>
+
+</html>

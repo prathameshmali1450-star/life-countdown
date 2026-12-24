@@ -1,0 +1,28 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
+
+  <rect width="512" height="512"
+        rx="100" fill="#080808"/>
+
+  <circle cx="256" cy="256" r="170"
+          fill="none"
+          stroke="#e63946"
+          stroke-width="18"/>
+
+  <path d="M256 130 V256 L345 310"
+        fill="none"
+        stroke="white"
+        stroke-width="20"
+        stroke-linecap="round"/>
+
+  <circle cx="256" cy="256" r="13"
+          fill="#e63946"/>
+
+  <text x="256" y="455"
+        text-anchor="middle"
+        font-size="42"
+        font-weight="bold"
+        fill="white">LIFE 70</text>
+
+</svg>
